@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bharat Skill Job Portal - Resume Preview Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: linear-gradient(135deg, #87CEEB 0%, #B0E0E6 50%, #E0F6FF 100%);
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <svg class="h-8 w-8 text-orange-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2-2v2m8 0V6a2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2V6"></path>
+                    </svg>
+                    <h1 class="text-xl font-bold text-gray-900">Bharat Skill Job Portal</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600">
+                        Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-6xl mx-auto p-6">
+        <!-- Demo Controls -->
+        <div class="bg-white rounded-lg shadow p-6 mb-6">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Resume Builder Demo</h2>
+            <p class="text-gray-600 mb-4">This is a live demo of the resume preview functionality. Click the buttons below to see different views:</p>
+            
+            <div class="flex space-x-4">
+                <button onclick="showEditMode()" id="editBtn" class="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600">
+                    Edit Mode
+                </button>
+                <button onclick="showPreviewMode()" id="previewBtn" class="px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600">
+                    Preview Mode
+                </button>
+            </div>
+        </div>
+
+        <!-- Edit Mode -->
+        <div id="editMode" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Resume List -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-lg shadow p-4">
+                    <h3 class="font-semibold mb-4">My Resumes</h3>
+                    <div class="space-y-2">
+                        <div class="p-3 border rounded-lg hover:bg-gray-50 cursor-pointer">
+                            <div class="flex items-center">
+                                <svg class="h-4 w-4 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                                <span class="text-sm font-medium">Software Developer Resume</span>
+                            </div>
+                        </div>
+                        <div class="p-3 border rounded-lg hover:bg-gray-50 cursor-pointer">
+                            <div class="flex items-center">
+                                <svg class="h-4 w-4 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                                <span class="text-sm font-medium">Frontend Developer Resume</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resume Builder Form -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Resume Title</label>
+                        <input type="text" value="Software Developer Resume" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Professional Summary</label>
+                        <textarea rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent">Experienced software developer with 3+ years of expertise in React, Node.js, and modern web technologies. Passionate about creating scalable applications and delivering high-quality solutions.</textarea>
+                    </div>
+
+                    <div class="mb-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="block text-sm font-medium text-gray-700">Skills</label>
+                            <button class="flex items-center px-3 py-1 bg-orange-500 text-white rounded-lg hover:bg-orange-600">
+                                <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                                </svg>
+                                Add
+                            </button>
+                        </div>
+                        <div class="space-y-2">
+                            <input type="text" value="React" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+                            <input type="text" value="JavaScript" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+                            <input type="text" value="Node.js" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="block text-sm font-medium text-gray-700">Experience</label>
+                            <button class="flex items-center px-3 py-1 bg-orange-500 text-white rounded-lg hover:bg-orange-600">
+                                <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                                </svg>
+                                Add
+                            </button>
+                        </div>
+                        <div class="border rounded-lg p-4">
+                            <div class="grid grid-cols-2 gap-4 mb-3">
+                                <input type="text" value="Frontend Developer" class="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" placeholder="Job Title">
+                                <input type="text" value="Tech Corp" class="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" placeholder="Company">
+                            </div>
+                            <input type="text" value="Jan 2022 - Present" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent mb-3" placeholder="Duration">
+                            <textarea rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" placeholder="Job description and achievements...">Developed responsive web applications using React and JavaScript. Collaborated with cross-functional teams to deliver high-quality software solutions.</textarea>
+                        </div>
+                    </div>
+
+                    <button class="w-full bg-orange-500 text-white py-3 rounded-lg hover:bg-orange-600 font-semibold">
+                        Save Resume
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Preview Mode -->
+        <div id="previewMode" class="hidden">
+            <div class="bg-white rounded-lg shadow p-8 max-w-4xl mx-auto">
+                <!-- Resume Preview -->
+                <div class="text-center mb-8">
+                    <h1 class="text-3xl font-bold text-gray-900">John Doe</h1>
+                    <p class="text-gray-600">john.doe@email.com</p>
+                    <p class="text-gray-600">New York, NY</p>
+                    <p class="text-gray-600">+1 (555) 123-4567</p>
+                </div>
+
+                <div class="mb-6">
+                    <h2 class="text-xl font-semibold text-gray-900 mb-3 border-b border-gray-200 pb-2">Professional Summary</h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        Experienced software developer with 3+ years of expertise in React, Node.js, and modern web technologies. 
+                        Passionate about creating scalable applications and delivering high-quality solutions. Strong background in 
+                        full-stack development with a focus on user experience and performance optimization.
+                    </p>
+                </div>
+
+                <div class="mb-6">
+                    <h2 class="text-xl font-semibold text-gray-900 mb-3 border-b border-gray-200 pb-2">Technical Skills</h2>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-orange-100 text-orange-800 rounded-full text-sm font-medium">React</span>
+                        <span class="px-3 py-1 bg-orange-100 text-orange-800 rounded-full text-sm font-medium">JavaScript</span>
+                        <span class="px-3 py-1 bg-orange-100 text-orange-800 rounded-full text-sm font-medium">Node.js</span>
+                        <span class="px-3 py-1 bg-orange-100 text-orange-800 rounded-full text-sm font-medium">TypeScript</span>
+                        <span class="px-3 py-1 bg-orange-100 text-orange-800 rounded-full text-sm font-medium">MongoDB</span>
+                        <span class="px-3 py-1 bg-orange-100 text-orange-800 rounded-full text-sm font-medium">AWS</span>
+                        <span class="px-3 py-1 bg-orange-100 text-orange-800 rounded-full text-sm font-medium">Git</span>
+                        <span class="px-3 py-1 bg-orange-100 text-orange-800 rounded-full text-sm font-medium">Docker</span>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <h2 class="text-xl font-semibold text-gray-900 mb-3 border-b border-gray-200 pb-2">Professional Experience</h2>
+                    
+                    <div class="mb-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-semibold text-gray-900">Senior Frontend Developer</h3>
+                            <span class="text-sm text-gray-500">Jan 2022 - Present</span>
+                        </div>
+                        <p class="text-orange-600 font-medium mb-2">Tech Corp, New York, NY</p>
+                        <ul class="text-gray-700 space-y-1">
+                            <li>• Developed responsive web applications using React and JavaScript</li>
+                            <li>• Collaborated with cross-functional teams to deliver high-quality software solutions</li>
+                            <li>• Implemented modern UI/UX designs and optimized application performance</li>
+                            <li>• Mentored junior developers and conducted code reviews</li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-semibold text-gray-900">Frontend Developer</h3>
+                            <span class="text-sm text-gray-500">Jun 2020 - Dec 2021</span>
+                        </div>
+                        <p class="text-orange-600 font-medium mb-2">StartupXYZ, San Francisco, CA</p>
+                        <ul class="text-gray-700 space-y-1">
+                            <li>• Built and maintained React-based web applications</li>
+                            <li>• Worked with REST APIs and integrated third-party services</li>
+                            <li>• Participated in agile development processes and sprint planning</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <h2 class="text-xl font-semibold text-gray-900 mb-3 border-b border-gray-200 pb-2">Education</h2>
+                    <div class="mb-2">
+                        <h3 class="text-lg font-semibold text-gray-900">Bachelor of Computer Science</h3>
+                        <p class="text-orange-600 font-medium">University of Technology, New York</p>
+                        <p class="text-gray-600">Graduated: May 2020</p>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <h2 class="text-xl font-semibold text-gray-900 mb-3 border-b border-gray-200 pb-2">Certifications</h2>
+                    <ul class="text-gray-700 space-y-1">
+                        <li>• AWS Certified Developer Associate (2023)</li>
+                        <li>• React Developer Certification (2022)</li>
+                        <li>• JavaScript Algorithms and Data Structures (2021)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showEditMode() {
+            document.getElementById('editMode').classList.remove('hidden');
+            document.getElementById('previewMode').classList.add('hidden');
+            document.getElementById('editBtn').classList.add('bg-orange-500');
+            document.getElementById('editBtn').classList.remove('bg-gray-500');
+            document.getElementById('previewBtn').classList.add('bg-gray-500');
+            document.getElementById('previewBtn').classList.remove('bg-orange-500');
+        }
+
+        function showPreviewMode() {
+            document.getElementById('editMode').classList.add('hidden');
+            document.getElementById('previewMode').classList.remove('hidden');
+            document.getElementById('previewBtn').classList.add('bg-orange-500');
+            document.getElementById('previewBtn').classList.remove('bg-gray-500');
+            document.getElementById('editBtn').classList.add('bg-gray-500');
+            document.getElementById('editBtn').classList.remove('bg-orange-500');
+        }
+
+        // Start with edit mode
+        showEditMode();
+    </script>
+</body>
+</html>

@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bharat Skill - Courses Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: linear-gradient(135deg, #87CEEB 0%, #B0E0E6 50%, #E0F6FF 100%);
+            min-height: 100vh;
+        }
+        .course-card:hover { transform: translateY(-4px); }
+        .progress-bar { transition: width 0.3s ease; }
+        .language-selector { position: relative; }
+        .language-dropdown { display: none; position: absolute; top: 100%; right: 0; }
+        .language-selector:hover .language-dropdown { display: block; }
+        .glass-header {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .glass-card {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+        .element {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 22s infinite linear;
+        }
+        .element:nth-child(1) { width: 70px; height: 70px; top: 15%; left: 8%; animation-delay: 0s; }
+        .element:nth-child(2) { width: 110px; height: 110px; top: 65%; left: 88%; animation-delay: 8s; }
+        .element:nth-child(3) { width: 50px; height: 50px; top: 85%; left: 25%; animation-delay: 16s; }
+        .element:nth-child(4) { width: 90px; height: 90px; top: 5%; left: 75%; animation-delay: 4s; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(180deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Background Elements -->
+    <div class="floating-elements">
+        <div class="element"></div>
+        <div class="element"></div>
+        <div class="element"></div>
+        <div class="element"></div>
+    </div>
+    <!-- Header -->
+    <header class="glass-header shadow-sm border-b sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <svg class="h-8 w-8 text-orange-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                    <h1 class="text-xl font-bold text-gray-900">Bharat Skill Platform</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <!-- Language Selector -->
+                    <div class="language-selector">
+                        <button class="flex items-center px-3 py-2 text-gray-600 hover:text-gray-900">
+                            <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path>
+                            </svg>
+                            <span id="currentLanguage">English</span>
+                            <svg class="h-4 w-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="language-dropdown bg-white border rounded-lg shadow-lg py-2 w-32">
+                            <button onclick="changeLanguage('en')" class="w-full text-left px-4 py-2 hover:bg-gray-100">English</button>
+                            <button onclick="changeLanguage('hi')" class="w-full text-left px-4 py-2 hover:bg-gray-100">हिन्दी</button>
+                            <button onclick="changeLanguage('gu')" class="w-full text-left px-4 py-2 hover:bg-gray-100">ગુજરાતી</button>
+                            <button onclick="changeLanguage('ta')" class="w-full text-left px-4 py-2 hover:bg-gray-100">தமிழ்</button>
+                        </div>
+                    </div>
+                    <a href="dashboard-demo.html" class="px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600">
+                        Dashboard
+                    </a>
+                    <button onclick="showProgressDashboard()" class="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600">
+                        Progress Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Hero Section -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-900 mb-4" data-translate="courses_hero_title">
+                Skill Development Platform
+            </h1>
+            <p class="text-xl text-gray-600 mb-8" data-translate="courses_hero_subtitle">
+                NSQF-aligned courses with progress tracking and certification
+            </p>
+            
+            <!-- Search and Filters -->
+            <div class="max-w-2xl mx-auto mb-8">
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <div class="flex-1">
+                        <input type="text" id="courseSearch" placeholder="Search courses..." 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+                    </div>
+                    <select id="nsqfLevel" class="px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+                        <option value="">All NSQF Levels</option>
+                        <option value="1">NSQF Level 1</option>
+                        <option value="2">NSQF Level 2</option>
+                        <option value="3">NSQF Level 3</option>
+                        <option value="4">NSQF Level 4</option>
+                        <option value="5">NSQF Level 5</option>
+                    </select>
+                    <select id="categoryFilter" class="px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+                        <option value="">All Categories</option>
+                        <option value="technology">Technology</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="agriculture">Agriculture</option>
+                        <option value="tourism">Tourism & Hospitality</option>
+                        <option value="retail">Retail</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="mb-8">
+            <nav class="flex space-x-8 border-b">
+                <button onclick="showTab('all-courses')" class="tab-btn py-2 px-1 border-b-2 font-medium text-sm border-orange-500 text-orange-600">
+                    <span data-translate="all_courses">All Courses</span>
+                </button>
+                <button onclick="showTab('my-courses')" class="tab-btn py-2 px-1 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                    <span data-translate="my_courses">My Courses</span>
+                </button>
+                <button onclick="showTab('mock-tests')" class="tab-btn py-2 px-1 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                    <span data-translate="mock_tests">Mock Tests</span>
+                </button>
+                <button onclick="showTab('certificates')" class="tab-btn py-2 px-1 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                    <span data-translate="certificates">Certificates</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Tab Content -->
+        <div id="all-courses" class="tab-content">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Course Cards -->
+                <div class="course-card bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-all duration-300">
+                    <div class="h-48 bg-gradient-to-r from-blue-500 to-blue-600 flex items-center justify-center">
+                        <svg class="h-16 w-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">NSQF Level 3</span>
+                            <span class="text-sm text-gray-500">40 hours</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Digital Marketing Fundamentals</h3>
+                        <p class="text-gray-600 text-sm mb-4">Learn essential digital marketing skills including SEO, social media, and content marketing.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <svg class="h-4 w-4 text-yellow-400 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                                </svg>
+                                <span class="text-sm text-gray-600">4.8 (1,234)</span>
+                            </div>
+                            <button onclick="enrollCourse('digital-marketing')" class="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 text-sm">
+                                Enroll Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-all duration-300">
+                    <div class="h-48 bg-gradient-to-r from-green-500 to-green-600 flex items-center justify-center">
+                        <svg class="h-16 w-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">NSQF Level 4</span>
+                            <span class="text-sm text-gray-500">60 hours</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Web Development with React</h3>
+                        <p class="text-gray-600 text-sm mb-4">Master modern web development using React, Node.js, and database technologies.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <svg class="h-4 w-4 text-yellow-400 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                                </svg>
+                                <span class="text-sm text-gray-600">4.9 (2,156)</span>
+                            </div>
+                            <button onclick="enrollCourse('web-development')" class="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 text-sm">
+                                Enroll Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-all duration-300">
+                    <div class="h-48 bg-gradient-to-r from-purple-500 to-purple-600 flex items-center justify-center">
+                        <svg class="h-16 w-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded-full">NSQF Level 5</span>
+                            <span class="text-sm text-gray-500">80 hours</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Data Science & Analytics</h3>
+                        <p class="text-gray-600 text-sm mb-4">Learn data analysis, machine learning, and visualization using Python and R.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <svg class="h-4 w-4 text-yellow-400 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                                </svg>
+                                <span class="text-sm text-gray-600">4.7 (987)</span>
+                            </div>
+                            <button onclick="enrollCourse('data-science')" class="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 text-sm">
+                                Enroll Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- My Courses Tab -->
+        <div id="my-courses" class="tab-content hidden">
+            <div class="space-y-6">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900">Digital Marketing Fundamentals</h3>
+                            <p class="text-sm text-gray-600">NSQF Level 3 • 40 hours</p>
+                        </div>
+                        <span class="px-3 py-1 bg-green-100 text-green-800 text-sm rounded-full">In Progress</span>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex justify-between text-sm text-gray-600 mb-1">
+                            <span>Progress</span>
+                            <span>65%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="progress-bar bg-orange-500 h-2 rounded-full" style="width: 65%"></div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex space-x-4">
+                            <button onclick="continueCourse('digital-marketing')" class="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600">
+                                Continue Learning
+                            </button>
+                            <button onclick="downloadOffline('digital-marketing')" class="px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600">
+                                Download Offline
+                            </button>
+                        </div>
+                        <div class="text-sm text-gray-600">
+                            <span>26/40 hours completed</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900">Web Development with React</h3>
+                            <p class="text-sm text-gray-600">NSQF Level 4 • 60 hours</p>
+                        </div>
+                        <span class="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full">Completed</span>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex justify-between text-sm text-gray-600 mb-1">
+                            <span>Progress</span>
+                            <span>100%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="progress-bar bg-green-500 h-2 rounded-full" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex space-x-4">
+                            <button onclick="viewCertificate('web-development')" class="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600">
+                                View Certificate
+                            </button>
+                            <button onclick="retakeCourse('web-development')" class="px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600">
+                                Retake Course
+                            </button>
+                        </div>
+                        <div class="text-sm text-gray-600">
+                            <span>60/60 hours completed</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mock Tests Tab -->
+        <div id="mock-tests" class="tab-content hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-gray-900">Digital Marketing Quiz</h3>
+                        <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">25 Questions</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Test your knowledge of digital marketing fundamentals</p>
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-600">
+                            <span>Best Score: 85%</span>
+                        </div>
+                        <button onclick="startMockTest('digital-marketing')" class="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600">
+                            Start Test
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-gray-900">Web Development Assessment</h3>
+                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">30 Questions</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Comprehensive test on React and web technologies</p>
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-600">
+                            <span>Best Score: 92%</span>
+                        </div>
+                        <button onclick="startMockTest('web-development')" class="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600">
+                            Start Test
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-gray-900">Data Science Challenge</h3>
+                        <span class="px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded-full">40 Questions</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Advanced questions on data analysis and ML</p>
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-600">
+                            <span>Best Score: 78%</span>
+                        </div>
+                        <button onclick="startMockTest('data-science')" class="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600">
+                            Start Test
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Certificates Tab -->
+        <div id="certificates" class="tab-content hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-gray-900">Web Development Certificate</h3>
+                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Verified</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">NSQF Level 4 • Completed on March 15, 2024</p>
+                    <div class="flex space-x-4">
+                        <button onclick="viewCertificate('web-development')" class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
+                            View Certificate
+                        </button>
+                        <button onclick="downloadCertificate('web-development')" class="px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600">
+                            Download PDF
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-gray-900">Digital Marketing Certificate</h3>
+                        <span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full">In Progress</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">NSQF Level 3 • 65% Complete</p>
+                    <div class="flex space-x-4">
+                        <button onclick="continueCourse('digital-marketing')" class="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600">
+                            Continue Course
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress Dashboard Modal -->
+    <div id="progressModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-gray-900">Skill Progress Dashboard</h2>
+                        <button onclick="closeProgressModal()" class="text-gray-400 hover:text-gray-600">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Progress Charts -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                        <div class="bg-gray-50 p-6 rounded-lg">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-4">Course Completion</h3>
+                            <canvas id="courseProgressChart" width="400" height="200"></canvas>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-4">Skill Development</h3>
+                            <canvas id="skillProgressChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Progress -->
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-semibold text-gray-900">Detailed Progress</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <div class="text-2xl font-bold text-blue-600">12</div>
+                                <div class="text-sm text-blue-800">Courses Enrolled</div>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded-lg">
+                                <div class="text-2xl font-bold text-green-600">8</div>
+                                <div class="text-sm text-green-800">Courses Completed</div>
+                            </div>
+                            <div class="bg-orange-50 p-4 rounded-lg">
+                                <div class="text-2xl font-bold text-orange-600">4</div>
+                                <div class="text-sm text-orange-800">Certificates Earned</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Language translations
+        const translations = {
+            en: {
+                courses_hero_title: "Skill Development Platform",
+                courses_hero_subtitle: "NSQF-aligned courses with progress tracking and certification",
+                all_courses: "All Courses",
+                my_courses: "My Courses",
+                mock_tests: "Mock Tests",
+                certificates: "Certificates"
+            },
+            hi: {
+                courses_hero_title: "कौशल विकास प्लेटफॉर्म",
+                courses_hero_subtitle: "NSQF-संरेखित पाठ्यक्रम प्रगति ट्रैकिंग और प्रमाणन के साथ",
+                all_courses: "सभी पाठ्यक्रम",
+                my_courses: "मेरे पाठ्यक्रम",
+                mock_tests: "मॉक टेस्ट",
+                certificates: "प्रमाणपत्र"
+            },
+            gu: {
+                courses_hero_title: "કૌશલ્ય વિકાસ પ્લેટફોર્મ",
+                courses_hero_subtitle: "NSQF-સંરેખિત અભ્યાસક્રમ પ્રગતિ ટ્રેકિંગ અને પ્રમાણપત્ર સાથે",
+                all_courses: "બધા અભ્યાસક્રમો",
+                my_courses: "મારા અભ્યાસક્રમો",
+                mock_tests: "મોક ટેસ્ટ",
+                certificates: "પ્રમાણપત્રો"
+            },
+            ta: {
+                courses_hero_title: "திறன் மேம்பாட்டு தளம்",
+                courses_hero_subtitle: "NSQF-சீரமைக்கப்பட்ட படிப்புகள் முன்னேற்ற கண்காணிப்பு மற்றும் சான்றிதழ்",
+                all_courses: "அனைத்து படிப்புகள்",
+                my_courses: "எனது படிப்புகள்",
+                mock_tests: "போலி சோதனைகள்",
+                certificates: "சான்றிதழ்கள்"
+            }
+        };
+
+        let currentLanguage = 'en';
+
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            const languageNames = {
+                'en': 'English',
+                'hi': 'हिन्दी',
+                'gu': 'ગુજરાતી',
+                'ta': 'தமிழ்'
+            };
+            document.getElementById('currentLanguage').textContent = languageNames[lang];
+            
+            // Update all translatable elements
+            Object.keys(translations[lang]).forEach(key => {
+                const elements = document.querySelectorAll(`[data-translate="${key}"]`);
+                elements.forEach(element => {
+                    element.textContent = translations[lang][key];
+                });
+            });
+        }
+
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // Remove active class from all tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-orange-500', 'text-orange-600');
+                btn.classList.add('border-transparent', 'text-gray-500');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.remove('hidden');
+            
+            // Add active class to clicked button
+            event.target.classList.remove('border-transparent', 'text-gray-500');
+            event.target.classList.add('border-orange-500', 'text-orange-600');
+        }
+
+        function enrollCourse(courseId) {
+            alert(`Enrolled in ${courseId} course! You can now access it in "My Courses" tab.`);
+        }
+
+        function continueCourse(courseId) {
+            alert(`Continuing ${courseId} course...`);
+        }
+
+        function downloadOffline(courseId) {
+            alert(`Downloading offline content for ${courseId}...`);
+        }
+
+        function viewCertificate(courseId) {
+            alert(`Viewing certificate for ${courseId}...`);
+        }
+
+        function downloadCertificate(courseId) {
+            alert(`Downloading certificate PDF for ${courseId}...`);
+        }
+
+        function retakeCourse(courseId) {
+            alert(`Retaking ${courseId} course...`);
+        }
+
+        function startMockTest(testId) {
+            alert(`Starting mock test for ${testId}...`);
+        }
+
+        function showProgressDashboard() {
+            document.getElementById('progressModal').classList.remove('hidden');
+            initializeCharts();
+        }
+
+        function closeProgressModal() {
+            document.getElementById('progressModal').classList.add('hidden');
+        }
+
+        function initializeCharts() {
+            // Course Progress Chart
+            const courseCtx = document.getElementById('courseProgressChart').getContext('2d');
+            new Chart(courseCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Completed', 'In Progress', 'Not Started'],
+                    datasets: [{
+                        data: [8, 3, 1],
+                        backgroundColor: ['#10B981', '#F59E0B', '#EF4444'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+
+            // Skill Progress Chart
+            const skillCtx = document.getElementById('skillProgressChart').getContext('2d');
+            new Chart(skillCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['JavaScript', 'React', 'Node.js', 'Python', 'Data Analysis', 'Digital Marketing'],
+                    datasets: [{
+                        label: 'Current Skills',
+                        data: [85, 90, 75, 60, 70, 80],
+                        backgroundColor: 'rgba(249, 115, 22, 0.2)',
+                        borderColor: 'rgba(249, 115, 22, 1)',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+        }
+
+        // Search and filter functionality
+        document.getElementById('courseSearch').addEventListener('input', filterCourses);
+        document.getElementById('nsqfLevel').addEventListener('change', filterCourses);
+        document.getElementById('categoryFilter').addEventListener('change', filterCourses);
+
+        function filterCourses() {
+            const searchTerm = document.getElementById('courseSearch').value.toLowerCase();
+            const nsqfLevel = document.getElementById('nsqfLevel').value;
+            const category = document.getElementById('categoryFilter').value;
+            
+            // Filter logic would go here
+            console.log('Filtering courses:', { searchTerm, nsqfLevel, category });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Skill Development Platform loaded');
+        });
+    </script>
+</body>
+</html>

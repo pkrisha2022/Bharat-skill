@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Simulator - Bharat Skill</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <div class="bg-white rounded-lg shadow-lg p-8 max-w-4xl mx-auto">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">🚀 Backend Simulator</h1>
+                <p class="text-gray-600">Bharat Skill Job Portal - API Server</p>
+                <div class="mt-4">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">
+                        <span class="w-2 h-2 bg-green-400 rounded-full mr-2 animate-pulse"></span>
+                        Server Running
+                    </span>
+                </div>
+            </div>
+
+            <!-- API Endpoints -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div class="bg-blue-50 p-6 rounded-lg">
+                    <h3 class="text-lg font-semibold text-blue-900 mb-3">🔐 Authentication</h3>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-blue-700">POST /api/auth/login</span>
+                            <span class="text-green-600">✅ Active</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-blue-700">POST /api/auth/register</span>
+                            <span class="text-green-600">✅ Active</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-green-50 p-6 rounded-lg">
+                    <h3 class="text-lg font-semibold text-green-900 mb-3">👤 User Management</h3>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-green-700">GET /api/user/profile</span>
+                            <span class="text-green-600">✅ Active</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-green-700">PUT /api/user/profile</span>
+                            <span class="text-green-600">✅ Active</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-orange-50 p-6 rounded-lg">
+                    <h3 class="text-lg font-semibold text-orange-900 mb-3">💼 Jobs</h3>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-orange-700">GET /api/jobs</span>
+                            <span class="text-green-600">✅ Active</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-orange-700">GET /api/jobs/recommended</span>
+                            <span class="text-green-600">✅ Active</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-purple-50 p-6 rounded-lg">
+                    <h3 class="text-lg font-semibold text-purple-900 mb-3">📄 Resume & Applications</h3>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-purple-700">GET /api/resumes</span>
+                            <span class="text-green-600">✅ Active</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-purple-700">GET /api/applications</span>
+                            <span class="text-green-600">✅ Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Demo Accounts -->
+            <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-6 mb-8">
+                <h3 class="text-lg font-semibold text-yellow-900 mb-3">🔑 Demo Accounts</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white p-4 rounded-lg border">
+                        <h4 class="font-medium text-gray-900 mb-2">Job Seeker</h4>
+                        <p class="text-sm text-gray-600 mb-1"><strong>Email:</strong> john@example.com</p>
+                        <p class="text-sm text-gray-600"><strong>Password:</strong> password</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg border">
+                        <h4 class="font-medium text-gray-900 mb-2">Employer</h4>
+                        <p class="text-sm text-gray-600 mb-1"><strong>Email:</strong> jane@company.com</p>
+                        <p class="text-sm text-gray-600"><strong>Password:</strong> password</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                <a href="login-demo.html" class="bg-blue-500 text-white p-4 rounded-lg text-center hover:bg-blue-600 transition-colors">
+                    <div class="text-2xl mb-2">🔐</div>
+                    <div class="font-semibold">Test Login</div>
+                    <div class="text-sm opacity-90">Try the login page</div>
+                </a>
+                <a href="dashboard-demo.html" class="bg-green-500 text-white p-4 rounded-lg text-center hover:bg-green-600 transition-colors">
+                    <div class="text-2xl mb-2">📊</div>
+                    <div class="font-semibold">View Dashboard</div>
+                    <div class="text-sm opacity-90">See the main interface</div>
+                </a>
+                <a href="demo.html" class="bg-orange-500 text-white p-4 rounded-lg text-center hover:bg-orange-600 transition-colors">
+                    <div class="text-2xl mb-2">📄</div>
+                    <div class="font-semibold">Resume Builder</div>
+                    <div class="text-sm opacity-90">Test resume preview</div>
+                </a>
+            </div>
+
+            <!-- API Testing -->
+            <div class="bg-gray-50 p-6 rounded-lg">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">🧪 API Testing</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-4">
+                        <button onclick="testLogin()" class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
+                            Test Login API
+                        </button>
+                        <button onclick="testJobs()" class="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600">
+                            Test Jobs API
+                        </button>
+                        <button onclick="testHealth()" class="px-4 py-2 bg-purple-500 text-white rounded-lg hover:bg-purple-600">
+                            Test Health Check
+                        </button>
+                    </div>
+                    <div id="apiResults" class="bg-white p-4 rounded-lg border min-h-[100px]">
+                        <p class="text-gray-500">Click a button above to test API endpoints...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instructions -->
+            <div class="mt-8 bg-blue-50 border border-blue-200 rounded-lg p-6">
+                <h3 class="text-lg font-semibold text-blue-900 mb-3">📋 Instructions</h3>
+                <div class="text-sm text-blue-800 space-y-2">
+                    <p><strong>1.</strong> This is a simulated backend that works with the frontend</p>
+                    <p><strong>2.</strong> Use the demo accounts to test login functionality</p>
+                    <p><strong>3.</strong> All API endpoints are simulated and return realistic data</p>
+                    <p><strong>4.</strong> The login page will work with these demo accounts</p>
+                    <p><strong>5.</strong> For a real backend, install Node.js or Python and run the server files</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simulated API responses
+        const mockData = {
+            users: [
+                {
+                    id: "user-1",
+                    email: "john@example.com",
+                    password: "password",
+                    firstName: "John",
+                    lastName: "Doe",
+                    userType: "jobseeker",
+                    skills: ["JavaScript", "React", "Node.js", "Python"],
+                    experience: [
+                        {
+                            title: "Frontend Developer",
+                            company: "Tech Corp",
+                            duration: "2 years",
+                            description: "Developed responsive web applications using React and JavaScript"
+                        }
+                    ],
+                    education: [
+                        {
+                            degree: "Bachelor of Computer Science",
+                            institution: "University of Technology",
+                            year: "2020"
+                        }
+                    ]
+                },
+                {
+                    id: "user-2",
+                    email: "jane@company.com",
+                    password: "password",
+                    firstName: "Jane",
+                    lastName: "Smith",
+                    userType: "employer",
+                    company: "Innovation Labs"
+                }
+            ],
+            jobs: [
+                {
+                    id: "job-1",
+                    title: "Senior React Developer",
+                    company: "Innovation Labs",
+                    description: "We are looking for a senior React developer to join our team and build amazing user experiences.",
+                    skills: ["React", "JavaScript", "Redux", "TypeScript", "CSS"],
+                    location: "San Francisco, CA",
+                    remoteWork: true,
+                    jobType: "full-time",
+                    salaryRange: { min: 120000, max: 160000 },
+                    experienceLevel: "senior",
+                    matchScore: 95
+                },
+                {
+                    id: "job-2",
+                    title: "Full Stack Developer",
+                    company: "Tech Startup Inc",
+                    description: "Join our fast-growing startup as a full-stack developer working with modern technologies.",
+                    skills: ["Node.js", "React", "MongoDB", "Express", "JavaScript"],
+                    location: "Remote",
+                    remoteWork: true,
+                    jobType: "full-time",
+                    salaryRange: { min: 80000, max: 120000 },
+                    experienceLevel: "mid",
+                    matchScore: 87
+                }
+            ]
+        };
+
+        function testLogin() {
+            const resultsDiv = document.getElementById('apiResults');
+            resultsDiv.innerHTML = `
+                <div class="text-green-600 font-semibold mb-2">✅ Login API Test</div>
+                <div class="text-sm text-gray-700">
+                    <p><strong>Endpoint:</strong> POST /api/auth/login</p>
+                    <p><strong>Test Data:</strong> john@example.com / password</p>
+                    <p><strong>Response:</strong> Success - User authenticated</p>
+                    <p><strong>Token:</strong> user-1</p>
+                </div>
+            `;
+        }
+
+        function testJobs() {
+            const resultsDiv = document.getElementById('apiResults');
+            resultsDiv.innerHTML = `
+                <div class="text-green-600 font-semibold mb-2">✅ Jobs API Test</div>
+                <div class="text-sm text-gray-700">
+                    <p><strong>Endpoint:</strong> GET /api/jobs/recommended</p>
+                    <p><strong>Jobs Found:</strong> ${mockData.jobs.length}</p>
+                    <p><strong>Top Match:</strong> Senior React Developer (95% match)</p>
+                    <p><strong>Status:</strong> All jobs active and available</p>
+                </div>
+            `;
+        }
+
+        function testHealth() {
+            const resultsDiv = document.getElementById('apiResults');
+            resultsDiv.innerHTML = `
+                <div class="text-green-600 font-semibold mb-2">✅ Health Check</div>
+                <div class="text-sm text-gray-700">
+                    <p><strong>Endpoint:</strong> GET /api/health</p>
+                    <p><strong>Status:</strong> Server is running</p>
+                    <p><strong>Timestamp:</strong> ${new Date().toISOString()}</p>
+                    <p><strong>Message:</strong> Bharat Skill API is running</p>
+                </div>
+            `;
+        }
+
+        // Simulate API server
+        function simulateAPI() {
+            console.log('🚀 Backend Simulator Started');
+            console.log('📚 Available endpoints:');
+            console.log('  - POST /api/auth/login');
+            console.log('  - POST /api/auth/register');
+            console.log('  - GET /api/user/profile');
+            console.log('  - GET /api/jobs');
+            console.log('  - GET /api/jobs/recommended');
+            console.log('  - GET /api/resumes');
+            console.log('  - GET /api/applications');
+            console.log('🔑 Demo accounts ready');
+        }
+
+        // Start simulation
+        simulateAPI();
+    </script>
+</body>
+</html>
